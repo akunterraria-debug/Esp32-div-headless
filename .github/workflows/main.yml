@@ -32,6 +32,7 @@ jobs:
         arduino-cli lib install "IRremoteESP8266"
         arduino-cli lib install "Adafruit PN532"
         arduino-cli lib install "SD"
+        arduino-cli lib install "ArduinoJson"  # <-- TAMBAHAN BARU!
     
     - name: Install Libraries via ZIP (Link Valid & Anti-Gagal)
       run: |
@@ -53,7 +54,7 @@ jobs:
           --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc \
           --build-property build.partitions=huge_app \
           --output-dir ./build \
-          ESP32-DIV/ESP32-DIV/ESP32-DIV.ino  # <-- PERHATIKAN: 3x ESP32-DIV di sini!
+          ESP32-DIV/ESP32-DIV/ESP32-DIV.ino
     
     - name: Upload Firmware Artifact
       uses: actions/upload-artifact@v4
