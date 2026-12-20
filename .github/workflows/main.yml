@@ -42,7 +42,7 @@ jobs:
         unzip -q rc-switch.zip -d ~/Arduino/libraries/
         mv ~/Arduino/libraries/rc-switch-master ~/Arduino/libraries/RCSwitch
         
-        # 2. Download & Extract SmartRC CC1101 Driver (Berisi ELECHOUSE_CC1101_SRC_DRV.h)
+        # 2. Download & Extract SmartRC CC1101 Driver
         curl -sL https://github.com/LSatan/SmartRC-CC1101-Driver-Lib/archive/refs/heads/master.zip -o cc1101.zip
         unzip -q cc1101.zip -d ~/Arduino/libraries/
         mv ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
@@ -53,7 +53,7 @@ jobs:
           --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc \
           --build-property build.partitions=huge_app \
           --output-dir ./build \
-          ESP32-DIV/ESP32-DIV.ino
+          ESP32-DIV/ESP32-DIV/ESP32-DIV.ino  # <-- PERHATIKAN: 3x ESP32-DIV di sini!
     
     - name: Upload Firmware Artifact
       uses: actions/upload-artifact@v4
