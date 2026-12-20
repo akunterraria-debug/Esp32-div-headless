@@ -1,65 +1,113 @@
-name: Build ESP32-DIV Headless Firmware
+Run arduino-cli compile \
+/home/runner/.arduino15/packages/esp32/tools/esptool_py/4.5.1/esptool/cmds.py:152: SyntaxWarning: 'return' in a 'finally' block
+  return inst
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/ESP32-DIV.ino: In function 'bool isPhysicalButtonPressed(int)':
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/ESP32-DIV.ino:733:17: error: 'class PCF8574' has no member named 'digitalRead'
+     return !pcf.digitalRead(buttonPin);
+                 ^~~~~~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/ESP32-DIV.ino: In function 'bool isButtonPressedEdge(int)':
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/ESP32-DIV.ino:774:26: error: 'class PCF8574' has no member named 'digitalRead'
+     const bool cur = pcf.digitalRead(buttonPin);
+                          ^~~~~~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp: In function 'void BleSpoofer::spooferSetup()':
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:911:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_UP, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:912:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_DOWN, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:913:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_LEFT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:914:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_RIGHT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:915:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_SELECT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp: In function 'void BleSkimmer::extractName(NimBLEAdvertisedDevice*, char*, size_t)':
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:2775:17: error: 'using NimBLEAdvertisedDevice = class NimBLEAdvertisedDevice' {aka 'class NimBLEAdvertisedDevice'} has no member named 'getPayloadByType'; did you mean 'getPayload'?
+     n = device->getPayloadByType(0x09);
+                 ^~~~~~~~~~~~~~~~
+                 getPayload
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:2778:17: error: 'using NimBLEAdvertisedDevice = class NimBLEAdvertisedDevice' {aka 'class NimBLEAdvertisedDevice'} has no member named 'getPayloadByType'; did you mean 'getPayload'?
+     n = device->getPayloadByType(0x08);
+                 ^~~~~~~~~~~~~~~~
+                 getPayload
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp: In function 'void BleJammer::blejamSetup()':
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:3358:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_UP, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:3359:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_DOWN, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:3360:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_LEFT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:3361:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_RIGHT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:3362:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_SELECT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp: In function 'void BleScan::bleScanSetup()':
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:3951:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_UP, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:3952:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_DOWN, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:3953:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_RIGHT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:3954:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_LEFT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp: In function 'void ProtoKill::prokillSetup()':
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:5267:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_UP, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:5268:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_DOWN, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:5269:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_LEFT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:5270:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_RIGHT, INPUT_PULLUP);
+       ^~~~~~~
+/home/runner/work/Esp32-div-headless/Esp32-div-headless/ESP32-DIV/ESP32-DIV/bluetooth.cpp:5271:7: error: 'class PCF8574' has no member named 'pinMode'
+   pcf.pinMode(BTN_SELECT, INPUT_PULLUP);
+       ^~~~~~~
+Error during build: exit status 1
 
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
+Used library              Version Path
+PCF8574                   0.3.0   /home/runner/Arduino/libraries/PCF8574
+Wire                      2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/Wire
+TFT_eSPI                  2.5.43  /home/runner/Arduino/libraries/TFT_eSPI
+SPI                       2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/SPI
+FS                        2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/FS
+SPIFFS                    2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/SPIFFS
+XPT2046_Touchscreen       1.4     /home/runner/Arduino/libraries/XPT2046_Touchscreen
+EEPROM                    2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/EEPROM
+Preferences               2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/Preferences
+WebServer                 2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/WebServer
+WiFi                      2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/WiFi
+DNSServer                 2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/DNSServer
+rc-switch                 2.6.4   /home/runner/Arduino/libraries/RCSwitch
+SD                        2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/SD
+Update                    2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/Update
+ESPmDNS                   2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/ESPmDNS
+RF24                      1.4.5   /home/runner/Arduino/libraries/RF24
+NimBLE-Arduino            1.4.1   /home/runner/Arduino/libraries/NimBLE-Arduino
+arduinoFFT                1.5.6   /home/runner/Arduino/libraries/arduinoFFT
+SmartRC-CC1101-Driver-Lib 3.0.2   /home/runner/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
+ArduinoJson               6.21.5  /home/runner/Arduino/libraries/ArduinoJson
+WiFiClientSecure          2.0.0   /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17/libraries/WiFiClientSecure
+IRremoteESP8266           2.8.2   /home/runner/Arduino/libraries/IRremoteESP8266
+Adafruit PN532            1.3.4   /home/runner/Arduino/libraries/Adafruit_PN532
+Adafruit BusIO            1.17.4  /home/runner/Arduino/libraries/Adafruit_BusIO
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    
-    steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4
-    
-    - name: Setup Arduino CLI
-      uses: arduino/setup-arduino-cli@v2
-    
-    - name: Install ESP32 Board Core
-      run: |
-        arduino-cli core update-index
-        arduino-cli core install esp32:esp32@2.0.17
-    
-    - name: Install Libraries (Versi PASTI ADA di Library Manager)
-      run: |
-        arduino-cli lib install "TFT_eSPI@2.5.43"
-        arduino-cli lib install "XPT2046_Touchscreen@1.4.0"
-        arduino-cli lib install "PCF8574@0.3.0"
-        arduino-cli lib install "RF24@1.4.5"
-        arduino-cli lib install "arduinoFFT@1.5.6"
-        arduino-cli lib install "NimBLE-Arduino@1.4.1"
-        arduino-cli lib install "IRremoteESP8266@2.8.2"
-        arduino-cli lib install "Adafruit PN532@1.3.4"
-        arduino-cli lib install "ArduinoJson@6.21.5"
-    
-    - name: Install Libraries via ZIP
-      run: |
-        mkdir -p ~/Arduino/libraries
-        
-        curl -sL https://github.com/sui77/rc-switch/archive/refs/heads/master.zip -o rc-switch.zip
-        unzip -q rc-switch.zip -d ~/Arduino/libraries/
-        mv ~/Arduino/libraries/rc-switch-master ~/Arduino/libraries/RCSwitch
-        
-        curl -sL https://github.com/LSatan/SmartRC-CC1101-Driver-Lib/archive/refs/heads/master.zip -o cc1101.zip
-        unzip -q cc1101.zip -d ~/Arduino/libraries/
-        mv ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
-
-    - name: Compile Firmware
-      run: |
-        arduino-cli compile \
-          --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc \
-          --build-property build.partitions=huge_app \
-          --build-property "build.flags.define=-DHAS_PCF8574_BUTTONS=0 -DTOUCH_BUTTON_CUE_ENABLED=0 -DBOARD_ESP32_DIV_V2" \
-          --output-dir ./build \
-          ESP32-DIV/ESP32-DIV/ESP32-DIV.ino
-    
-    - name: List Build Files
-      run: ls -lh ./build/
-    
-    - name: Upload Firmware Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: ESP32-DIV-Headless-Firmware
-        path: ./build/*.bin
-        retention-days: 30
+Used platform Version Path
+esp32:esp32   2.0.17  /home/runner/.arduino15/packages/esp32/hardware/esp32/2.0.17
+Error: Process completed with exit code 1
