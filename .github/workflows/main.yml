@@ -21,18 +21,27 @@ jobs:
         arduino-cli core update-index
         arduino-cli core install esp32:esp32@2.0.17
     
-    - name: Install Required Libraries
+    - name: Install Libraries from Registry
       run: |
         arduino-cli lib install "TFT_eSPI"
         arduino-cli lib install "XPT2046_Touchscreen"
         arduino-cli lib install "PCF8574"
-        arduino-cli lib install "RCSwitch"
         arduino-cli lib install "RF24"
         arduino-cli lib install "arduinoFFT"
-        arduino-cli lib install "ELECHOUSE_CC1101_SRC_DRV"
         arduino-cli lib install "NimBLE-Arduino"
         arduino-cli lib install "IRremoteESP8266"
-        arduino-cli lib install "PN532"
+        arduino-cli lib install "Adafruit PN532"
+        arduino-cli lib install "SD"
+    
+    - name: Install RCSwitch from GitHub
+      run: |
+        cd ~/Arduino/libraries
+        git clone https://github.com/sui77/rc-switch.git RCSwitch
+    
+    - name: Install CC1101 Library from GitHub
+      run: |
+        cd ~/Arduino/libraries
+        git clone https://github.com/Liksu/CC1101.git ELECHOUSE_CC1101_SRC_DRV
     
     - name: Compile Firmware
       run: |
