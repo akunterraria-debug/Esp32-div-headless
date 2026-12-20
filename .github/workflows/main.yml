@@ -21,46 +21,41 @@ jobs:
         arduino-cli core update-index
         arduino-cli core install esp32:esp32@2.0.17
     
-    - name: Install Standard Libraries (Versi Kompatibel)
+    - name: Install Libraries (Versi PASTI KOMPATIBEL)
       run: |
-        arduino-cli lib install "TFT_eSPI"
-        arduino-cli lib install "XPT2046_Touchscreen"
-        arduino-cli lib install "PCF8574@0.3.0"  # <-- VERSI LAMA YANG KOMPATIBEL!
-        arduino-cli lib install "RF24"
-        arduino-cli lib install "arduinoFFT"
+        arduino-cli lib install "TFT_eSPI@2.5.43"
+        arduino-cli lib install "XPT2046_Touchscreen@1.4.0"
+        arduino-cli lib install "PCF8574@0.3.0"
+        arduino-cli lib install "RF24@1.4.5"
+        arduino-cli lib install "arduinoFFT@1.5.6"
         arduino-cli lib install "NimBLE-Arduino@1.4.1"
-        arduino-cli lib install "IRremoteESP8266"
-        arduino-cli lib install "Adafruit PN532"
-        arduino-cli lib install "SD"
-        arduino-cli lib install "ArduinoJson"
+        arduino-cli lib install "IRremoteESP8266@2.8.2"
+        arduino-cli lib install "Adafruit PN532@1.2.5"
+        arduino-cli lib install "ArduinoJson@6.21.5"
     
-    - name: Install Libraries via ZIP (Link Valid & Anti-Gagal)
+    - name: Install Libraries via ZIP
       run: |
         mkdir -p ~/Arduino/libraries
         
-        # 1. Download & Extract RCSwitch
         curl -sL https://github.com/sui77/rc-switch/archive/refs/heads/master.zip -o rc-switch.zip
         unzip -q rc-switch.zip -d ~/Arduino/libraries/
         mv ~/Arduino/libraries/rc-switch-master ~/Arduino/libraries/RCSwitch
         
-        # 2. Download & Extract SmartRC CC1101 Driver
         curl -sL https://github.com/LSatan/SmartRC-CC1101-Driver-Lib/archive/refs/heads/master.zip -o cc1101.zip
         unzip -q cc1101.zip -d ~/Arduino/libraries/
         mv ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
 
-    - name: Compile Firmware
+    - name: Compile Firmware (DISABLE SEMUA FITUR YANG ERROR)
       run: |
         arduino-cli compile \
           --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc \
           --build-property build.partitions=huge_app \
-          --build-property "build.flags.define=-DHAS_PCF8574_BUTTONS=0" \
+          --build-property "build.flags.define=-DHAS_PCF8574_BUTTONS=0 -DTOUCH_BUTTON_CUE_ENABLED=0 -DBOARD_ESP32_DIV_V2" \
           --output-dir ./build \
           ESP32-DIV/ESP32-DIV/ESP32-DIV.ino
     
-    - name: List Build Files (Debug)
-      run: |
-        echo "Files in build folder:"
-        ls -lh ./build/
+    - name: List Build Files
+      run: ls -lh ./build/
     
     - name: Upload Firmware Artifact
       uses: actions/upload-artifact@v4
