@@ -43,13 +43,16 @@ jobs:
         unzip -q cc1101.zip -d ~/Arduino/libraries/
         mv ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
 
-    # TFT_eSPI compiles with its own generic default pin/driver config unless
-    # you point it at this project's own User_Setup. Doesn't block a compile,
-    # but matters once you care about correct pins/driver (ILI9341_2_DRIVER,
-    # 240x320) rather than just "does it link".
+    # Pakai User_Setup v2.h kalau ada di repo; kalau tidak ada, lanjut pakai default TFT_eSPI
     - name: Apply project TFT_eSPI User_Setup (V2)
       run: |
-        cp "ESP32-DIV/Libraries/User_Setup v2.h" ~/Arduino/libraries/TFT_eSPI/User_Setup.h
+        mkdir -p ~/Arduino/libraries/TFT_eSPI
+        if [ -f "ESP32-DIV/Libraries/User_Setup v2.h" ]; then
+          cp "ESP32-DIV/Libraries/User_Setup v2.h" ~/Arduino/libraries/TFT_eSPI/User_Setup.h
+          echo "Applied User_Setup v2.h"
+        else
+          echo "User_Setup v2.h not found in repo, keeping TFT_eSPI default setup"
+        fi
 
     - name: Pre-compile Patch (AUTO-FIX ALL KNOWN ISSUES)
       run: |
