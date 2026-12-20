@@ -1,9 +1,6 @@
-// === BROCK HEADLESS MODE PATCH START ===
-#define HEADLESS_MODE 1
-// === BROCK HEADLESS MODE PATCH END ===
-
 #include <Arduino.h>
 #include <PCF8574.h>
+#include <TFT_eSPI.h>
 #include <Wire.h>
 #include "SettingsStore.h"
 #include "Touchscreen.h"
@@ -15,20 +12,13 @@
 #include "rfid.h"
 #include "shared.h"
 #include "utils.h"
-#include "HeadlessUI.h" // <-- File baru kita
 
 #if !BOARD_HAS_ESP32S3
 #include "soc/soc.h"
 #include "soc/rtc_cntl_reg.h"
 #endif
 
-#if HEADLESS_MODE
-  // Variabel 'tft' sudah didefinisikan di HeadlessUI.cpp
-  // Jadi kita skip deklarasi TFT_eSPI di sini agar tidak konflik (redefinition error)
-#else
-  #include <TFT_eSPI.h>
-  TFT_eSPI tft = TFT_eSPI();
-#endif
+TFT_eSPI tft = TFT_eSPI();
 
 PCF8574 pcf(PCF8574_I2C_ADDR);
 
@@ -754,19 +744,12 @@ bool isTouchNavButtonPressed(int buttonPin) {
   return isTouchNavSlotDown(idx);
 }
 
-// === BROCK HEADLESS MODE PATCH START ===
 bool isButtonPressed(int buttonPin) {
-#if HEADLESS_MODE
-  if (headlessGetVirtualButton(buttonPin)) {
-    return true;
-  }
-#endif
   if (isPhysicalButtonPressed(buttonPin)) {
     return true;
   }
   return isTouchNavButtonPressed(buttonPin);
 }
-// === BROCK HEADLESS MODE PATCH END ===
 
 bool isTouchNavButtonPressedEdge(int buttonPin) {
   if (!feature_active || !touchButtonInputEnabled) {
@@ -4586,33 +4569,19 @@ void setup() {
   // Keep boot lightweight on ESP32 — status bar updates from loop() instead.
 #endif
 
-  // === BROCK HEADLESS MODE PATCH START ===
   menu_initialized = false;
   currentBatteryVoltage = readBatteryVoltage();
-  
-#if HEADLESS_MODE
-  headlessInit();
-  headlessUpdateMenuState();
-  displayMenu(); // Shim HeadlessTFT akan menangani panggilan ini dengan aman
-#else
   displayMenu();
   drawStatusBar(currentBatteryVoltage, false);
+
   setupTouchscreen();
-#endif
 
   last_interaction_time = millis();
   Serial.println("[boot] ready");
 }
-// === BROCK HEADLESS MODE PATCH END ===
 
-// === BROCK HEADLESS MODE PATCH START ===
 void loop() {
-#if HEADLESS_MODE
-  headlessLoop();
-#else
   applyThemeToPalette(settings().theme);
   handleButtons();
   updateStatusBar();
-#endif
 }
-// === BROCK HEADLESS MODE PATCH END ===
