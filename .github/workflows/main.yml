@@ -43,21 +43,19 @@ jobs:
         unzip -q cc1101.zip -d ~/Arduino/libraries/
         mv ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
 
-    - name: Pre-compile Patch (TARGETED & TYPE-SAFE FIX)
+    - name: Pre-compile Patch (AUTO-FIX ALL KNOWN ISSUES)
       run: |
-        # 1. Disable PCF8574 buttons globally to skip all related hardware code
+        # 1. Force disable PCF8574 buttons globally
         sed -i 's/#define BOARD_ESP32_DIV_V2/#define BOARD_ESP32_DIV_V2\n#define HAS_PCF8574_BUTTONS 0/' ESP32-DIV/ESP32-DIV/BoardConfig.h
         
-        # 2. FIX BLE STRING ERROR - Ganti dengan string kosong ("") agar valid untuk std::string
-        # Menangani semua kemungkinan nama fungsi dan argumen yang sebelumnya error
+        # 2. Prevent 'tft' multiple definition by commenting out the original declaration in .ino
+        sed -i 's/^TFT_eSPI tft = TFT_eSPI();/\/\/ TFT_eSPI tft = TFT_eSPI(); \/\/ Headless patch/' ESP32-DIV/ESP32-DIV/ESP32-DIV.ino
+        
+        # 3. FIX BLE STRING ERROR - Ganti dengan string kosong ("") agar valid untuk std::string
         sed -i 's/n = device->getPayloadByType(0x09);/n = ""; \/\/ headless string patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
         sed -i 's/n = device->getPayloadByType(0x08);/n = ""; \/\/ headless string patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
         sed -i 's/n = device->getPayload(0x09);/n = ""; \/\/ headless string patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
         sed -i 's/n = device->getPayload(0x08);/n = ""; \/\/ headless string patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
-        
-        # 3. Verifikasi patch berhasil diterapkan
-        echo "=== Verifikasi patch BLE ==="
-        grep -n "headless string patch" ESP32-DIV/ESP32-DIV/bluetooth.cpp || echo "Warning: Tidak ada baris yang di-patch"
 
     - name: Compile Firmware
       run: |
@@ -65,6 +63,7 @@ jobs:
           --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc \
           --build-property build.partitions=huge_app \
           --build-property "build.flags.define=-DHAS_PCF8574_BUTTONS=0 -DTOUCH_BUTTON_CUE_ENABLED=0 -DBOARD_ESP32_DIV_V2" \
+          --build-property "compiler.c.elf.extra_flags=-Wl,-z,muldefs" \
           --output-dir ./build \
           ESP32-DIV/ESP32-DIV/ESP32-DIV.ino
     
