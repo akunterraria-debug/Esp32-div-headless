@@ -39,6 +39,14 @@
 // If the build errors on an undefined TFT_* colour, add it here following
 // the same pattern — any distinct 16-bit value works.
 
+// Raw ILI9341 register command bytes, only ever passed into writecommand()
+// (a no-op below — no real panel to send them to). Values just need to
+// exist and be distinct from each other; they're never interpreted.
+#define ILI9341_VSCRSADD 0x37
+#define ILI9341_VSCRDEF  0x33
+// If the build errors on another undefined ILI9341_* command, add it here
+// the same way.
+
 // Text datum constants — own numbering, only needs to be internally
 // consistent (nothing links against the real library's values).
 #define TL_DATUM 0
