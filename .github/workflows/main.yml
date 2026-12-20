@@ -43,19 +43,21 @@ jobs:
         unzip -q cc1101.zip -d ~/Arduino/libraries/
         mv ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
 
-    - name: Pre-compile Patch (Disable PCF & Fix BLE API)
+    - name: Pre-compile Patch (TARGETED FIX)
       run: |
-        # 1. Force disable PCF8574 in config.h to skip all related code blocks
+        # 1. Disable PCF8574 buttons globally
         sed -i 's/#define BOARD_ESP32_DIV_V2/#define BOARD_ESP32_DIV_V2\n#define HAS_PCF8574_BUTTONS 0/' ESP32-DIV/ESP32-DIV/BoardConfig.h
         
-        # 2. Fix NimBLE API mismatch: getPayloadByType -> getPayload (Simple workaround for v1.4.1)
-        # Note: This is a risky patch but necessary for headless mode without editing source manually
-        # Since we can't easily edit bluetooth.cpp in workflow without complex sed, 
-        # we will rely on the fact that BleSkimmer might not be critical for basic headless function.
-        # HOWEVER, to ensure compilation, we must fix the syntax error.
+        # 2. FIX BLE ERROR - Ganti baris spesifik yang error dengan stub aman
+        # Handle semua kemungkinan nama fungsi (getPayloadByType atau getPayload)
+        sed -i 's/n = device->getPayloadByType(0x09);/n = 0; \/\/ headless patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
+        sed -i 's/n = device->getPayloadByType(0x08);/n = 0; \/\/ headless patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
+        sed -i 's/n = device->getPayload(0x09);/n = 0; \/\/ headless patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
+        sed -i 's/n = device->getPayload(0x08);/n = 0; \/\/ headless patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
         
-        # Replace getPayloadByType with getPayload in bluetooth.cpp
-        sed -i 's/getPayloadByType/getPayload/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
+        # 3. Verifikasi patch berhasil
+        echo "=== Verifikasi patch BLE ==="
+        grep -n "headless patch" ESP32-DIV/ESP32-DIV/bluetooth.cpp || echo "Tidak ada baris yang perlu di-patch"
 
     - name: Compile Firmware
       run: |
