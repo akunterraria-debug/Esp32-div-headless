@@ -33,7 +33,7 @@ jobs:
         arduino-cli lib install "Adafruit PN532"
         arduino-cli lib install "SD"
     
-    - name: Install Libraries via ZIP (Anti-Gagal)
+    - name: Install Libraries via ZIP (Link Valid & Anti-Gagal)
       run: |
         mkdir -p ~/Arduino/libraries
         
@@ -42,10 +42,10 @@ jobs:
         unzip -q rc-switch.zip -d ~/Arduino/libraries/
         mv ~/Arduino/libraries/rc-switch-master ~/Arduino/libraries/RCSwitch
         
-        # 2. Download & Extract CC1101 (Elechouse compatible for ESP32)
-        curl -sL https://github.com/LSatan/CC1101-ESP32/archive/refs/heads/master.zip -o cc1101.zip
+        # 2. Download & Extract SmartRC CC1101 Driver (Berisi ELECHOUSE_CC1101_SRC_DRV.h)
+        curl -sL https://github.com/LSatan/SmartRC-CC1101-Driver-Lib/archive/refs/heads/master.zip -o cc1101.zip
         unzip -q cc1101.zip -d ~/Arduino/libraries/
-        mv ~/Arduino/libraries/CC1101-ESP32-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
+        mv ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
 
     - name: Compile Firmware
       run: |
