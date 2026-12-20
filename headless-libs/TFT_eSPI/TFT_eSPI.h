@@ -161,23 +161,23 @@ class TFT_eSPI : public Print {
 };
 
 // ---------------------------------------------------------------------------
-// TFT_eSprite — minimal shim covering what gps.cpp's gScanPanel uses today
-// (deleteSprite / setColorDepth / createSprite / height / pushSprite).
-// Flagged in the audit for a closer look once gps.cpp is the file being
-// edited — if it turns out to draw directly onto the sprite object (not
-// just tft), this gets the same fillRect/drawString passthroughs as above.
+// TFT_eSprite — gps.cpp draws onto this via a template function
+// (renderPanelGx<Gfx>) shared with the main `tft` object, so it needs the
+// SAME drawing/text method surface as TFT_eSPI. Simplest, most future-proof
+// way to guarantee that: inherit the whole thing — there's no real pixel
+// buffer underneath either way, so nothing is lost by sharing the
+// implementation, and any primitive the template calls on `g` that TFT_eSPI
+// already supports works here automatically.
 // ---------------------------------------------------------------------------
-class TFT_eSprite : public Print {
+class TFT_eSprite : public TFT_eSPI {
  public:
   explicit TFT_eSprite(TFT_eSPI* parent) : _parent(parent) {}
   void setColorDepth(uint8_t) {}
   bool createSprite(int16_t w, int16_t h) { _w = w; _h = h; _created = true; return true; }
   void deleteSprite() { _created = false; }
-  int16_t width()  const { return _w; }
+  int16_t width()  const { return _w; }   // hides TFT_eSPI::width() on purpose — see note above
   int16_t height() const { return _h; }
   void pushSprite(int32_t x, int32_t y) { headless.addRect(x, y, _w, _h); }
-
-  size_t write(uint8_t c) override { (void)c; return 1; }  // no-op until gps.cpp is reviewed
 
  private:
   TFT_eSPI* _parent;
