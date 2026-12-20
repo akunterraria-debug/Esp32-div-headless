@@ -68,14 +68,24 @@ jobs:
         sed -i 's/n = device->getPayload(0x09);/n = ""; \/\/ headless string patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
         sed -i 's/n = device->getPayload(0x08);/n = ""; \/\/ headless string patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
 
-    - name: Compile Firmware
+    - name: Compile Firmware (ESP32 Biasa)
       run: |
         arduino-cli compile \
-          --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=huge_app" \
+          --fqbn "esp32:esp32:esp32:PartitionScheme=huge_app" \
           --build-property "build.flags.define=-DHAS_PCF8574_BUTTONS=0 -DTOUCH_BUTTON_CUE_ENABLED=0 -DBOARD_ESP32_DIV_V2" \
           --build-property "compiler.c.elf.extra_flags=-Wl,-z,muldefs" \
           --output-dir ./build \
           ESP32-DIV/ESP32-DIV/ESP32-DIV.ino
+
+    - name: Copy boot_app0.bin to Build Folder
+      run: |
+        BOOT_APP0=$(find "$HOME/.arduino15/packages/esp32" -name "boot_app0.bin" 2>/dev/null | head -n 1 || true)
+        if [ -n "$BOOT_APP0" ]; then
+          cp "$BOOT_APP0" ./build/boot_app0.bin
+          echo "Copied: $BOOT_APP0"
+        else
+          echo "boot_app0.bin not found, skipping"
+        fi
 
     - name: List Build Files
       run: ls -lh ./build/
