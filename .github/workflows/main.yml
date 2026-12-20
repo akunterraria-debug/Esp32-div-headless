@@ -21,7 +21,7 @@ jobs:
         arduino-cli core update-index
         arduino-cli core install esp32:esp32@2.0.17
     
-    - name: Install Libraries from Registry
+    - name: Install Standard Libraries
       run: |
         arduino-cli lib install "TFT_eSPI"
         arduino-cli lib install "XPT2046_Touchscreen"
@@ -33,16 +33,20 @@ jobs:
         arduino-cli lib install "Adafruit PN532"
         arduino-cli lib install "SD"
     
-    - name: Install RCSwitch from GitHub
+    - name: Install Libraries via ZIP (Anti-Gagal)
       run: |
-        cd ~/Arduino/libraries
-        git clone https://github.com/sui77/rc-switch.git RCSwitch
-    
-    - name: Install CC1101 Library from GitHub
-      run: |
-        cd ~/Arduino/libraries
-        git clone https://github.com/Liksu/CC1101.git ELECHOUSE_CC1101_SRC_DRV
-    
+        mkdir -p ~/Arduino/libraries
+        
+        # 1. Download & Extract RCSwitch
+        curl -sL https://github.com/sui77/rc-switch/archive/refs/heads/master.zip -o rc-switch.zip
+        unzip -q rc-switch.zip -d ~/Arduino/libraries/
+        mv ~/Arduino/libraries/rc-switch-master ~/Arduino/libraries/RCSwitch
+        
+        # 2. Download & Extract CC1101 (Elechouse compatible for ESP32)
+        curl -sL https://github.com/LSatan/CC1101-ESP32/archive/refs/heads/master.zip -o cc1101.zip
+        unzip -q cc1101.zip -d ~/Arduino/libraries/
+        mv ~/Arduino/libraries/CC1101-ESP32-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
+
     - name: Compile Firmware
       run: |
         arduino-cli compile \
