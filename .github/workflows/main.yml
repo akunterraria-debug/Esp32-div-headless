@@ -21,44 +21,22 @@ jobs:
         arduino-cli core update-index
         arduino-cli core install esp32:esp32@2.0.17
     
-    - name: Install Standard Libraries
+    - name: Install Standard Libraries (Versi Kompatibel)
       run: |
         arduino-cli lib install "TFT_eSPI"
         arduino-cli lib install "XPT2046_Touchscreen"
         arduino-cli lib install "PCF8574"
         arduino-cli lib install "RF24"
         arduino-cli lib install "arduinoFFT"
-        arduino-cli lib install "NimBLE-Arduino"
+        arduino-cli lib install "NimBLE-Arduino@1.4.1"  # <-- VERSI LAMA YANG KOMPATIBEL!
         arduino-cli lib install "IRremoteESP8266"
         arduino-cli lib install "Adafruit PN532"
         arduino-cli lib install "SD"
-        arduino-cli lib install "ArduinoJson"  # <-- TAMBAHAN BARU!
+        arduino-cli lib install "ArduinoJson"
     
     - name: Install Libraries via ZIP (Link Valid & Anti-Gagal)
       run: |
         mkdir -p ~/Arduino/libraries
         
         # 1. Download & Extract RCSwitch
-        curl -sL https://github.com/sui77/rc-switch/archive/refs/heads/master.zip -o rc-switch.zip
-        unzip -q rc-switch.zip -d ~/Arduino/libraries/
-        mv ~/Arduino/libraries/rc-switch-master ~/Arduino/libraries/RCSwitch
-        
-        # 2. Download & Extract SmartRC CC1101 Driver
-        curl -sL https://github.com/LSatan/SmartRC-CC1101-Driver-Lib/archive/refs/heads/master.zip -o cc1101.zip
-        unzip -q cc1101.zip -d ~/Arduino/libraries/
-        mv ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
-
-    - name: Compile Firmware
-      run: |
-        arduino-cli compile \
-          --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc \
-          --build-property build.partitions=huge_app \
-          --output-dir ./build \
-          ESP32-DIV/ESP32-DIV/ESP32-DIV.ino
-    
-    - name: Upload Firmware Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: ESP32-DIV-Headless-Firmware
-        path: ./build/ESP32-DIV.ino.bin
-        retention-days: 30
+        curl -sL https://github.com/sui77/rc-switch/archive/refs/heads/master.zip -o rc-switch
