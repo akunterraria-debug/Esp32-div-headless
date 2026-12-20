@@ -1,0 +1,50 @@
+name: Build ESP32-DIV Headless Firmware
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+    
+    - name: Setup Arduino CLI
+      uses: arduino/setup-arduino-cli@v2
+    
+    - name: Install ESP32 Board Core
+      run: |
+        arduino-cli core update-index
+        arduino-cli core install esp32:esp32@2.0.17
+    
+    - name: Install Required Libraries
+      run: |
+        arduino-cli lib install "TFT_eSPI"
+        arduino-cli lib install "XPT2046_Touchscreen"
+        arduino-cli lib install "PCF8574"
+        arduino-cli lib install "RCSwitch"
+        arduino-cli lib install "RF24"
+        arduino-cli lib install "arduinoFFT"
+        arduino-cli lib install "ELECHOUSE_CC1101_SRC_DRV"
+        arduino-cli lib install "NimBLE-Arduino"
+        arduino-cli lib install "IRremoteESP8266"
+        arduino-cli lib install "PN532"
+    
+    - name: Compile Firmware
+      run: |
+        arduino-cli compile \
+          --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc \
+          --build-property build.partitions=huge_app \
+          --output-dir ./build \
+          ESP32-DIV/ESP32-DIV.ino
+    
+    - name: Upload Firmware Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: ESP32-DIV-Headless-Firmware
+        path: ./build/ESP32-DIV.ino.bin
+        retention-days: 30
