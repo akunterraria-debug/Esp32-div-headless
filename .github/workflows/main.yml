@@ -8,19 +8,19 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
     - name: Checkout Repository
       uses: actions/checkout@v4
-    
+
     - name: Setup Arduino CLI
       uses: arduino/setup-arduino-cli@v2
-    
+
     - name: Install ESP32 Board Core
       run: |
         arduino-cli core update-index
         arduino-cli core install esp32:esp32@2.0.17
-    
+
     - name: Install Libraries (Locked Versions)
       run: |
         arduino-cli lib install "TFT_eSPI@2.5.43"
@@ -32,7 +32,7 @@ jobs:
         arduino-cli lib install "IRremoteESP8266@2.8.2"
         arduino-cli lib install "Adafruit PN532@1.3.4"
         arduino-cli lib install "ArduinoJson@6.21.5"
-    
+
     - name: Install Libraries via ZIP
       run: |
         mkdir -p ~/Arduino/libraries
@@ -43,14 +43,22 @@ jobs:
         unzip -q cc1101.zip -d ~/Arduino/libraries/
         mv ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib-master ~/Arduino/libraries/ELECHOUSE_CC1101_SRC_DRV
 
+    # TFT_eSPI compiles with its own generic default pin/driver config unless
+    # you point it at this project's own User_Setup. Doesn't block a compile,
+    # but matters once you care about correct pins/driver (ILI9341_2_DRIVER,
+    # 240x320) rather than just "does it link".
+    - name: Apply project TFT_eSPI User_Setup (V2)
+      run: |
+        cp "ESP32-DIV/Libraries/User_Setup v2.h" ~/Arduino/libraries/TFT_eSPI/User_Setup.h
+
     - name: Pre-compile Patch (AUTO-FIX ALL KNOWN ISSUES)
       run: |
         # 1. Force disable PCF8574 buttons globally
         sed -i 's/#define BOARD_ESP32_DIV_V2/#define BOARD_ESP32_DIV_V2\n#define HAS_PCF8574_BUTTONS 0/' ESP32-DIV/ESP32-DIV/BoardConfig.h
-        
+
         # 2. Prevent 'tft' multiple definition by commenting out the original declaration in .ino
         sed -i 's/^TFT_eSPI tft = TFT_eSPI();/\/\/ TFT_eSPI tft = TFT_eSPI(); \/\/ Headless patch/' ESP32-DIV/ESP32-DIV/ESP32-DIV.ino
-        
+
         # 3. FIX BLE STRING ERROR - Ganti dengan string kosong ("") agar valid untuk std::string
         sed -i 's/n = device->getPayloadByType(0x09);/n = ""; \/\/ headless string patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
         sed -i 's/n = device->getPayloadByType(0x08);/n = ""; \/\/ headless string patch/g' ESP32-DIV/ESP32-DIV/bluetooth.cpp
@@ -60,16 +68,15 @@ jobs:
     - name: Compile Firmware
       run: |
         arduino-cli compile \
-          --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc \
-          --build-property build.partitions=huge_app \
+          --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=huge_app" \
           --build-property "build.flags.define=-DHAS_PCF8574_BUTTONS=0 -DTOUCH_BUTTON_CUE_ENABLED=0 -DBOARD_ESP32_DIV_V2" \
           --build-property "compiler.c.elf.extra_flags=-Wl,-z,muldefs" \
           --output-dir ./build \
           ESP32-DIV/ESP32-DIV/ESP32-DIV.ino
-    
+
     - name: List Build Files
       run: ls -lh ./build/
-    
+
     - name: Upload Firmware Artifact
       uses: actions/upload-artifact@v4
       with:
