@@ -25,7 +25,7 @@ jobs:
       run: |
         arduino-cli lib install "TFT_eSPI"
         arduino-cli lib install "XPT2046_Touchscreen"
-        arduino-cli lib install "PCF8574"
+        arduino-cli lib install "PCF8574@0.3.0"  # <-- VERSI LAMA YANG KOMPATIBEL!
         arduino-cli lib install "RF24"
         arduino-cli lib install "arduinoFFT"
         arduino-cli lib install "NimBLE-Arduino@1.4.1"
@@ -66,5 +66,5 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: ESP32-DIV-Headless-Firmware
-        path: ./build/*.bin  # <-- UPLOAD SEMUA FILE .BIN!
+        path: ./build/*.bin
         retention-days: 30
